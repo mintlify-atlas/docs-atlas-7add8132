@@ -4,17 +4,22 @@ description: "Configure Cursor for your documentation workflow"
 icon: "arrow-pointer"
 ---
 
-Set up Cursor to help you write and maintain your Mintlify documentation.
+Set up Cursor to help you write and maintain your Mintlify documentation with AI-powered assistance.
 
 ## Prerequisites
 
-- Cursor editor installed
+- Cursor editor installed ([download here](https://cursor.sh))
+- A Mintlify documentation project
 
 ## Setup
 
 <Steps>
 <Step title="Open your docs directory in Cursor">
   Open the root of your documentation repository where `docs.json` is located.
+
+  ```bash
+  cursor /path/to/your/docs
+  ```
 </Step>
 
 <Step title="Install the Mintlify skill">
@@ -25,15 +30,93 @@ Set up Cursor to help you write and maintain your Mintlify documentation.
   ```
 
   This gives Cursor Mintlify's component reference, writing standards,
-  and workflow guidance.
+  and workflow guidance. The skill includes:
+  - Complete component library reference
+  - Mintlify-specific writing conventions
+  - Navigation and configuration patterns
+  - Best practices for documentation structure
 </Step>
 
 <Step title="Customize project instructions">
   Edit `AGENTS.md` in your project root to add project-specific terminology,
   style preferences, and content boundaries.
+
+  Example customizations:
+  ```markdown
+  ## Terminology
+  - Use "workspace" not "project"
+  - Use "member" not "user"
+
+  ## Style preferences
+  - Use active voice and second person ("you")
+  - Keep sentences concise — one idea per sentence
+  - Use sentence case for headings
+
+  ## Content boundaries
+  - Don't document internal admin features
+  - Focus on user-facing functionality
+  ```
 </Step>
 
 <Step title="Start writing with Cursor">
   Open a file and use Cursor's AI features to draft and edit documentation.
+  
+  Press `Cmd+K` (Mac) or `Ctrl+K` (Windows/Linux) to open the AI command palette.
 </Step>
 </Steps>
+
+## Usage examples
+
+### Writing a new page
+
+1. Create a new `.mdx` file in your docs directory
+2. Use `Cmd+K` and ask Cursor to:
+   - "Create a getting started page with frontmatter"
+   - "Add a Steps component with installation instructions"
+   - "Include a code block example"
+
+### Editing existing content
+
+1. Highlight the text you want to improve
+2. Use `Cmd+K` and ask Cursor to:
+   - "Make this more concise"
+   - "Add a code example"
+   - "Convert this to a step-by-step guide"
+
+### Adding components
+
+Ask Cursor to add Mintlify components:
+- "Add an Accordion with FAQs"
+- "Create a Card group with three cards"
+- "Insert a Warning callout"
+
+Cursor will use the Mintlify skill to generate properly formatted components.
+
+## Tips and best practices
+
+<Tip>
+  Use Cursor's chat feature (`Cmd+L`) for longer conversations about documentation structure and content strategy.
+</Tip>
+
+<Warning>
+  Always review AI-generated content for accuracy and alignment with your product's features.
+</Warning>
+
+- **Preview changes**: Run `mint dev` to see your changes locally before committing
+- **Check links**: Use `mint broken-links` to verify all links work
+- **Commit often**: Make small, focused commits for documentation changes
+- **Use composer**: Cursor's composer mode (`Cmd+I`) is great for multi-file documentation updates
+
+## Troubleshooting
+
+**Cursor doesn't recognize Mintlify components**
+- Ensure you ran `npx skills add https://mintlify.com/docs` in your docs directory
+- Restart Cursor after installing the skill
+
+**AI suggestions don't match your style**
+- Update your `AGENTS.md` file with specific style preferences
+- Use the `.cursorrules` file for additional project-specific instructions
+
+**Need more context**
+- Use `@` mentions in Cursor to reference specific files or documentation
+- Include `docs.json` in the context for navigation-related questions

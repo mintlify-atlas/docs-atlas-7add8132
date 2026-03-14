@@ -1,4 +1,74 @@
 ---
 title: 'Delete Plant'
-openapi: 'DELETE /plants/{id}'
+api: 'DELETE /plants/{id}'
+description: 'Deletes a single plant based on the ID supplied'
 ---
+
+This endpoint permanently removes a plant from the store. This action cannot be undone.
+
+## Path Parameters
+
+<ParamField path="id" type="integer" format="int64" required>
+  ID of the plant to delete
+</ParamField>
+
+## Response
+
+A successful deletion returns a `204 No Content` response with an empty body.
+
+<RequestExample>
+
+```bash cURL
+curl -X DELETE "http://sandbox.mintlify.com/plants/1" \
+  -H "Authorization: Bearer YOUR_TOKEN"
+```
+
+```javascript JavaScript
+const response = await fetch('http://sandbox.mintlify.com/plants/1', {
+  method: 'DELETE',
+  headers: {
+    'Authorization': 'Bearer YOUR_TOKEN'
+  }
+});
+
+if (response.status === 204) {
+  console.log('Plant deleted successfully');
+}
+```
+
+```python Python
+import requests
+
+headers = {
+    'Authorization': 'Bearer YOUR_TOKEN'
+}
+
+response = requests.delete(
+    'http://sandbox.mintlify.com/plants/1',
+    headers=headers
+)
+
+if response.status_code == 204:
+    print('Plant deleted successfully')
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```text 204 - Success
+(No content)
+```
+
+```json 400 - Error
+{
+  "error": 400,
+  "message": "Plant not found or could not be deleted"
+}
+```
+
+</ResponseExample>
+
+<Warning>
+  Deleting a plant is permanent and cannot be undone. Make sure you want to remove the plant before calling this endpoint.
+</Warning>

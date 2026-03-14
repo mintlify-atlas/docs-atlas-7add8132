@@ -4,17 +4,24 @@ description: "Configure Windsurf for your documentation workflow"
 icon: "water"
 ---
 
-Set up Windsurf's Cascade AI assistant to help you write and maintain your Mintlify documentation.
+Set up Windsurf's Cascade AI assistant to help you write and maintain your Mintlify documentation with powerful AI collaboration features.
 
 ## Prerequisites
 
-- Windsurf editor installed
+- Windsurf editor installed ([download here](https://codeium.com/windsurf))
+- A Mintlify documentation project
 
 ## Setup
 
 <Steps>
 <Step title="Open your docs directory in Windsurf">
   Open the root of your documentation repository where `docs.json` is located.
+
+  ```bash
+  windsurf /path/to/your/docs
+  ```
+
+  Or use **File > Open Folder** from the menu.
 </Step>
 
 <Step title="Install the Mintlify skill">
@@ -25,15 +32,184 @@ Set up Windsurf's Cascade AI assistant to help you write and maintain your Mintl
   ```
 
   This gives Windsurf Mintlify's component reference, writing standards,
-  and workflow guidance.
+  and workflow guidance. The skill includes:
+  - Complete Mintlify component documentation
+  - Configuration patterns for `docs.json`
+  - Documentation writing best practices
+  - Navigation structure guidelines
+  - Common workflows and examples
 </Step>
 
 <Step title="Customize project instructions">
   Edit `AGENTS.md` in your project root to add project-specific terminology,
   style preferences, and content boundaries.
+
+  This file helps Cascade understand your project:
+  ```markdown
+  ## About this project
+  - This is a documentation site built on Mintlify
+  - Pages are MDX files with YAML frontmatter
+  - Configuration lives in `docs.json`
+
+  ## Terminology
+  - Use "workspace" not "project"
+  - Use "member" not "user"
+
+  ## Style preferences
+  - Use active voice and second person ("you")
+  - Keep sentences concise — one idea per sentence
+  - Bold for UI elements: Click **Settings**
+
+  ## Content boundaries
+  - Focus on user-facing features
+  - Don't document internal admin tools
+  ```
 </Step>
 
 <Step title="Start writing with Cascade">
   Open a file and use Cascade to draft and edit documentation.
+  
+  Click the Cascade icon in the sidebar or press `Ctrl+L` (Windows/Linux) or `Cmd+L` (Mac) to open the AI assistant.
 </Step>
 </Steps>
+
+## Integration benefits
+
+Windsurf's Cascade brings unique advantages to documentation workflows:
+
+### Flow State
+
+Cascade's Flow feature enables seamless AI collaboration:
+- **Contextual awareness**: Cascade understands your entire documentation structure
+- **Proactive suggestions**: Get real-time suggestions as you write
+- **Multi-file edits**: Update related pages automatically for consistency
+
+### Supercomplete
+
+Intelligent autocompletion for documentation:
+- Complete Mintlify component syntax automatically
+- Suggest relevant content based on page context
+- Auto-format code examples and frontmatter
+
+### Command Mode
+
+Quick AI commands for common documentation tasks:
+- "Add a Steps component here"
+- "Convert this to a code block"
+- "Create frontmatter for this page"
+
+## Practical usage tips
+
+### Writing a new guide
+
+1. Create a new `.mdx` file
+2. Open Cascade (`Cmd+L` or `Ctrl+L`)
+3. Ask: "Create a getting started guide with frontmatter, introduction, and setup steps"
+4. Cascade will generate a complete page structure with proper Mintlify components
+
+### Improving existing content
+
+1. Highlight a section that needs work
+2. Right-click and select **Cascade > Improve**
+3. Or ask Cascade: "Make this section more concise and add a code example"
+
+### Adding components
+
+Cascade knows all Mintlify components:
+- "Add an Accordion with 3 FAQ items"
+- "Create a Card group showcasing these three features"
+- "Insert a Tip callout about best practices"
+- "Add a code block with tabs for multiple languages"
+
+### Batch operations
+
+Use Cascade for multi-file updates:
+- "Update all pages in /api-reference to include authentication headers"
+- "Add a consistent footer section to all guide pages"
+- "Standardize all code block language tags across the docs"
+
+## Best practices
+
+<Tip>
+  Enable Cascade's Flow mode for the most fluid documentation writing experience. It learns your style as you work.
+</Tip>
+
+<Info>
+  Use the `@` symbol in Cascade to reference specific files, helping the AI understand the full context of your request.
+</Info>
+
+- **Preview frequently**: Keep `mint dev` running to see changes in real-time
+- **Use Flow mode**: Enable Flow for contextual suggestions while writing
+- **Reference files**: Use `@filename` in Cascade to include specific files in context
+- **Commit regularly**: Make small commits so you can easily review Cascade's changes
+- **Customize shortcuts**: Set up keyboard shortcuts for your most-used Cascade commands
+
+## Advanced workflows
+
+### Documentation restructuring
+
+Ask Cascade to help reorganize your docs:
+> "Analyze the current navigation structure and suggest improvements for better user flow"
+
+### Consistency enforcement
+
+> "Review all pages and ensure consistent use of Mintlify components. Replace plain lists with Card groups where appropriate."
+
+### API documentation generation
+
+> "Create API reference pages from the OpenAPI spec, using Mintlify's API components with code examples"
+
+### Content gap analysis
+
+> "Compare our product features with documented features and identify any gaps in coverage"
+
+## Tips for optimal results
+
+**Be specific with context**
+```
+// Less effective
+"Add examples"
+
+// More effective
+"Add three code examples showing API authentication: one with curl, one with Python, and one with JavaScript"
+```
+
+**Use iterative refinement**
+```
+1. "Create a quickstart page"
+2. "Add more code examples to the setup steps"
+3. "Include troubleshooting tips at the end"
+```
+
+**Leverage project knowledge**
+```
+"Using the terminology from AGENTS.md, update this section to match our style guide"
+```
+
+## Troubleshooting
+
+**Cascade doesn't suggest Mintlify components**
+- Ensure the Mintlify skill is installed: `npx skills add https://mintlify.com/docs`
+- Restart Windsurf after installing the skill
+- Check that you're in the correct project directory
+
+**Suggestions don't match your style**
+- Update `AGENTS.md` with detailed style preferences
+- Provide examples of well-written pages in your project
+- Use explicit instructions in your Cascade prompts
+
+**Flow mode is too aggressive**
+- Adjust Flow sensitivity in Windsurf settings
+- Toggle Flow mode on/off as needed for different tasks
+- Use Command mode for precise, one-off edits
+
+**Multi-file edits aren't working**
+- Ensure Cascade has access to all relevant files
+- Use `@` mentions to explicitly include files in context
+- Break large changes into smaller, focused requests
+
+## Resources
+
+- [Windsurf documentation](https://docs.codeium.com/windsurf)
+- [Cascade AI features](https://docs.codeium.com/windsurf/cascade)
+- [Mintlify component reference](https://mintlify.com/docs/content/components)

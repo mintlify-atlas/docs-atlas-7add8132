@@ -1,4 +1,100 @@
 ---
-title: 'New Plant'
-openapi: 'WEBHOOK /plant/webhook'
+title: 'Plant Webhook'
+api: 'POST /plant/webhook'
+description: 'Webhook endpoint that receives notifications when new plants are added'
 ---
+
+This webhook is triggered automatically when a new plant is added to the store. Configure your webhook URL to receive real-time notifications about plant additions.
+
+## Webhook Behavior
+
+When a new plant is created via the [Create Plant](/api-reference/endpoint/create) endpoint, the Plant Store API will send a POST request to your configured webhook URL with the plant details.
+
+## Request Body
+
+Your webhook endpoint will receive the following payload:
+
+<ParamField body="name" type="string" required>
+  The name of the plant that was added
+</ParamField>
+
+<ParamField body="tag" type="string">
+  Tag specifying the type of plant
+</ParamField>
+
+<ParamField body="id" type="integer" format="int64">
+  Identification number of the newly added plant
+</ParamField>
+
+## Expected Response
+
+Your webhook endpoint should return a `200` status code to indicate that the data was received successfully. If your endpoint returns an error or times out, the API may retry the webhook delivery.
+
+<RequestExample>
+
+```javascript Express.js
+app.post('/plant/webhook', (req, res) => {
+  const plant = req.body;
+  
+  console.log('New plant added:', plant);
+  
+  // Process the webhook data
+  // e.g., send notification, update database, etc.
+  
+  res.status(200).send('Webhook received');
+});
+```
+
+```python Flask
+from flask import Flask, request
+
+app = Flask(__name__)
+
+@app.route('/plant/webhook', methods=['POST'])
+def plant_webhook():
+    plant = request.json
+    
+    print(f'New plant added: {plant}')
+    
+    # Process the webhook data
+    # e.g., send notification, update database, etc.
+    
+    return '', 200
+```
+
+```typescript Next.js
+export async function POST(request: Request) {
+  const plant = await request.json();
+  
+  console.log('New plant added:', plant);
+  
+  // Process the webhook data
+  // e.g., send notification, update database, etc.
+  
+  return new Response('Webhook received', { status: 200 });
+}
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json Webhook Payload Example
+{
+  "id": 5,
+  "name": "Peace Lily",
+  "tag": "flowering"
+}
+```
+
+</ResponseExample>
+
+## Best Practices
+
+<Tip>
+  - Always return a `200` status code quickly to acknowledge receipt
+  - Process webhook data asynchronously to avoid timeouts
+  - Implement retry logic for failed webhook processing
+  - Validate the webhook payload before processing
+  - Consider implementing webhook signature verification for security
+</Tip>

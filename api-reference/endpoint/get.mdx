@@ -1,4 +1,100 @@
 ---
 title: 'Get Plants'
-openapi: 'GET /plants'
+api: 'GET /plants'
+description: 'Returns all plants from the system that the user has access to'
 ---
+
+This endpoint retrieves a list of all plants available in the store. You can optionally limit the number of results returned.
+
+## Query Parameters
+
+<ParamField query="limit" type="integer" format="int32">
+  The maximum number of results to return
+</ParamField>
+
+## Response
+
+<ResponseField name="plants" type="array">
+  An array of plant objects
+  
+  <Expandable title="plant object">
+    <ResponseField name="name" type="string" required>
+      The name of the plant
+    </ResponseField>
+    
+    <ResponseField name="tag" type="string">
+      Tag to specify the type
+    </ResponseField>
+    
+    <ResponseField name="id" type="integer" format="int64">
+      Identification number of the plant
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<RequestExample>
+
+```bash cURL
+curl -X GET "http://sandbox.mintlify.com/plants?limit=10" \
+  -H "Authorization: Bearer YOUR_TOKEN"
+```
+
+```javascript JavaScript
+const response = await fetch('http://sandbox.mintlify.com/plants?limit=10', {
+  method: 'GET',
+  headers: {
+    'Authorization': 'Bearer YOUR_TOKEN'
+  }
+});
+
+const plants = await response.json();
+```
+
+```python Python
+import requests
+
+headers = {
+    'Authorization': 'Bearer YOUR_TOKEN'
+}
+
+response = requests.get(
+    'http://sandbox.mintlify.com/plants',
+    headers=headers,
+    params={'limit': 10}
+)
+
+plants = response.json()
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200 - Success
+[
+  {
+    "id": 1,
+    "name": "Monstera Deliciosa",
+    "tag": "tropical"
+  },
+  {
+    "id": 2,
+    "name": "Snake Plant",
+    "tag": "succulent"
+  },
+  {
+    "id": 3,
+    "name": "Pothos",
+    "tag": "vine"
+  }
+]
+```
+
+```json 400 - Error
+{
+  "error": 400,
+  "message": "Invalid limit parameter"
+}
+```
+
+</ResponseExample>

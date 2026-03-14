@@ -1,4 +1,102 @@
 ---
 title: 'Create Plant'
-openapi: 'POST /plants'
+api: 'POST /plants'
+description: 'Creates a new plant in the store'
 ---
+
+This endpoint allows you to add a new plant to the store. You must provide the plant details in the request body.
+
+## Request Body
+
+<ParamField body="name" type="string" required>
+  The name of the plant
+</ParamField>
+
+<ParamField body="tag" type="string">
+  Tag to specify the type of plant (e.g., "tropical", "succulent", "flowering")
+</ParamField>
+
+## Response
+
+<ResponseField name="id" type="integer" format="int64" required>
+  Identification number of the newly created plant
+</ResponseField>
+
+<ResponseField name="name" type="string" required>
+  The name of the plant
+</ResponseField>
+
+<ResponseField name="tag" type="string">
+  Tag to specify the type
+</ResponseField>
+
+<RequestExample>
+
+```bash cURL
+curl -X POST "http://sandbox.mintlify.com/plants" \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Fiddle Leaf Fig",
+    "tag": "tropical"
+  }'
+```
+
+```javascript JavaScript
+const response = await fetch('http://sandbox.mintlify.com/plants', {
+  method: 'POST',
+  headers: {
+    'Authorization': 'Bearer YOUR_TOKEN',
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    name: 'Fiddle Leaf Fig',
+    tag: 'tropical'
+  })
+});
+
+const plant = await response.json();
+```
+
+```python Python
+import requests
+
+headers = {
+    'Authorization': 'Bearer YOUR_TOKEN',
+    'Content-Type': 'application/json'
+}
+
+data = {
+    'name': 'Fiddle Leaf Fig',
+    'tag': 'tropical'
+}
+
+response = requests.post(
+    'http://sandbox.mintlify.com/plants',
+    headers=headers,
+    json=data
+)
+
+plant = response.json()
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200 - Success
+{
+  "id": 4,
+  "name": "Fiddle Leaf Fig",
+  "tag": "tropical"
+}
+```
+
+```json 400 - Error
+{
+  "error": 400,
+  "message": "Plant name is required"
+}
+```
+
+</ResponseExample>

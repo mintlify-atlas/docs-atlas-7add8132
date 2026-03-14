@@ -4,18 +4,34 @@ description: "Configure Claude Code for your documentation workflow"
 icon: "asterisk"
 ---
 
-Set up Claude Code to help you write and maintain your Mintlify documentation.
+Set up Claude Code to help you write and maintain your Mintlify documentation with advanced AI assistance.
 
 ## Prerequisites
 
 - Active Claude subscription (Pro, Max, or API access)
+- Node.js and npm installed
 
 ## Setup
 
 <Steps>
 <Step title="Install Claude Code">
+  Install Claude Code globally via npm:
+
   ```bash
   npm install -g @anthropic-ai/claude-code
+  ```
+
+  Verify the installation:
+  ```bash
+  claude --version
+  ```
+</Step>
+
+<Step title="Navigate to your docs directory">
+  Change to your documentation project directory:
+
+  ```bash
+  cd /path/to/your/docs
   ```
 </Step>
 
@@ -27,17 +43,143 @@ Set up Claude Code to help you write and maintain your Mintlify documentation.
   ```
 
   This gives Claude Code Mintlify's component reference, writing standards,
-  and workflow guidance.
+  and workflow guidance. The skill provides:
+  - Complete component library with usage examples
+  - Mintlify configuration patterns
+  - Documentation structure best practices
+  - Writing style guidelines
 </Step>
 
 <Step title="Customize project instructions">
   Edit `AGENTS.md` in your project root to add project-specific terminology,
   style preferences, and content boundaries.
+
+  This file helps Claude understand:
+  - Your product's specific terminology
+  - Preferred writing style and tone
+  - What content should and shouldn't be documented
+  - Special formatting requirements
 </Step>
 
 <Step title="Start writing with Claude Code">
+  Launch Claude Code in your docs directory:
+
   ```bash
   claude
   ```
+
+  Claude will read your project context, including the Mintlify skill and `AGENTS.md` instructions.
 </Step>
 </Steps>
+
+## Workflow examples
+
+### Creating a new documentation page
+
+```bash
+claude
+```
+
+Then ask:
+> "Create a new API reference page for the /users endpoint with authentication details and example responses"
+
+Claude will:
+1. Create the `.mdx` file with proper frontmatter
+2. Add API endpoint documentation using Mintlify components
+3. Include code examples in multiple languages
+4. Follow your project's style guidelines from `AGENTS.md`
+
+### Updating existing documentation
+
+```bash
+claude
+```
+
+Then ask:
+> "Review quickstart.mdx and improve the setup instructions with clearer steps and more code examples"
+
+Claude will:
+1. Read the existing content
+2. Suggest improvements aligned with Mintlify best practices
+3. Add `<Steps>` components for better structure
+4. Include relevant code examples
+
+### Adding navigation entries
+
+```bash
+claude
+```
+
+Then ask:
+> "Add my new API reference pages to the navigation in docs.json"
+
+Claude will:
+1. Read your `docs.json` configuration
+2. Add new pages to the appropriate navigation group
+3. Maintain consistent structure and formatting
+
+### Batch documentation updates
+
+```bash
+claude
+```
+
+Then ask:
+> "Update all API reference pages to include rate limiting information and add a consistent warning callout"
+
+Claude will:
+1. Find all relevant API reference files
+2. Add consistent rate limiting documentation
+3. Insert `<Warning>` components with proper formatting
+
+## Tips and best practices
+
+<Tip>
+  Claude Code excels at multi-file operations. Use it for large-scale documentation updates, reorganization, and consistency improvements.
+</Tip>
+
+<Info>
+  Claude can help you plan documentation structure. Ask "Help me organize the navigation for a new feature" before creating pages.
+</Info>
+
+- **Use context effectively**: Reference specific files with "in file.mdx" to focus Claude's attention
+- **Iterate incrementally**: Make one section great before moving to the next
+- **Preview frequently**: Run `mint dev` to verify Claude's changes render correctly
+- **Version control**: Commit before major AI-assisted refactors so you can easily revert if needed
+- **Ask for explanations**: Claude can explain Mintlify concepts and suggest alternatives
+
+## Advanced usage
+
+### Documentation audits
+
+Ask Claude to review your documentation:
+> "Review all pages in the /guides directory and suggest improvements for clarity and completeness"
+
+### Consistency checks
+
+> "Check all pages for consistent terminology and update any references to 'project' to use 'workspace' instead"
+
+### Component migration
+
+> "Convert all basic lists in API pages to use Accordion components for better organization"
+
+## Troubleshooting
+
+**Claude doesn't recognize Mintlify components**
+- Verify the skill was installed: check for `.skills` directory in your project
+- Reinstall the skill: `npx skills add https://mintlify.com/docs`
+- Restart Claude Code
+
+**Claude's suggestions don't match your style**
+- Review and update your `AGENTS.md` file with more specific guidelines
+- Provide examples of good documentation in your project
+- Give explicit instructions in your prompts
+
+**Need to update the Mintlify skill**
+- Run `npx skills update https://mintlify.com/docs` to get the latest component reference and guidelines
+
+## Resources
+
+- [Claude Code documentation](https://docs.anthropic.com/claude-code)
+- [Mintlify component reference](https://mintlify.com/docs/content/components)
+- [Writing guide](https://mintlify.com/docs/content/writing)
