@@ -1,0 +1,84 @@
+{
+  "projectType": "general",
+  "projectName": "Mint Starter Kit",
+  "projectDescription": "A comprehensive starter template for creating beautiful documentation sites with Mintlify",
+  "theme": "mint",
+  "primaryColor": "#54545c",
+  "lightColor": null,
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guides",
+        "groups": [
+          {
+            "group": "Getting started",
+            "pages": [
+              "index",
+              "quickstart",
+              "development"
+            ]
+          },
+          {
+            "group": "Customization",
+            "pages": [
+              "essentials/settings",
+              "essentials/navigation"
+            ]
+          },
+          {
+            "group": "Writing content",
+            "pages": [
+              "essentials/markdown",
+              "essentials/code",
+              "essentials/images",
+              "essentials/reusable-snippets"
+            ]
+          },
+          {
+            "group": "AI tools",
+            "pages": [
+              "ai-tools/cursor",
+              "ai-tools/claude-code",
+              "ai-tools/windsurf"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "API documentation",
+            "pages": [
+              "api-reference/introduction"
+            ]
+          },
+          {
+            "group": "Endpoint examples",
+            "pages": [
+              "api-reference/endpoint/get",
+              "api-reference/endpoint/create",
+              "api-reference/endpoint/delete",
+              "api-reference/endpoint/webhook"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "MDX-based documentation with rich component library",
+    "AI-assisted writing with Cursor, Claude Code, and Windsurf integration",
+    "OpenAPI specification support for API documentation",
+    "Live preview with Mintlify CLI",
+    "Customizable themes and branding",
+    "GitHub integration for automatic deployments"
+  ],
+  "publicApiSurface": [
+    "mint dev - Start local development server",
+    "mint broken-links - Validate documentation links",
+    "mint update - Update Mintlify CLI to latest version",
+    "npx skills add https://mintlify.com/docs - Install Mintlify skill for AI tools"
+  ]
+}
